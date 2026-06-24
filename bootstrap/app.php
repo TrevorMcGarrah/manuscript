@@ -32,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             SetLocale::class,
-            RequiresLicense::class,
+            // RequiresLicense::class, REMOVED TO PREVENT CHECKING FOR LICENSE
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
