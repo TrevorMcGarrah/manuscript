@@ -8,9 +8,9 @@
     "type": "module",
     "scripts": {
         "dictionaries:copy": "node -e \"const fs=require('fs');fs.mkdirSync('public/dictionaries/en',{recursive:true});fs.copyFileSync('node_modules/dictionary-en/index.aff','public/dictionaries/en/en_US.aff');fs.copyFileSync('node_modules/dictionary-en/index.dic','public/dictionaries/en/en_US.dic');\"",
-        "build": "npm run dictionaries:copy && vite build",
+        "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build",
         "build:ssr": "vite build && vite build --ssr",
-        "dev": "NODE_OPTIONS='--max-old-space-size=4096' vite",
+        "dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite",
         "format": "prettier --write resources/",
         "format:check": "prettier --check resources/",
         "lint": "eslint . --fix",
@@ -25,6 +25,7 @@
         "@types/node": "^22.13.5",
         "all-the-german-words": "^1.1.0",
         "babel-plugin-react-compiler": "^1.0.0",
+        "cross-env": "^10.1.0",
         "eslint": "^9.17.0",
         "eslint-config-prettier": "^10.0.1",
         "eslint-import-resolver-typescript": "^4.4.4",
@@ -92,5 +93,9 @@
         "@rollup/rollup-linux-x64-gnu": "4.9.5",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
         "lightningcss-linux-x64-gnu": "^1.29.1"
+    },
+    "overrides": {
+        "esbuild": ">=0.28.1",
+        "nanoid": "^3.3.8"
     }
 }
